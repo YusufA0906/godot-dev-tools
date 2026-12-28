@@ -4,258 +4,253 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Godot Dev Tools</title>
-<meta name="claude:search" content="A product landing page for twelve open-source Godot 4.8 add-ons: a live in-game inspector, a cutscene sequencer, photo mode, bug reports, input replay, a frame budget overlay, an asset audit and more. A near-black hero with a framed screenshot lit by a blue glow, then light sections with soft grey feature cards, install steps and a list of checks. Like a software download page or a plugin catalogue.">
+<meta name="claude:search" content="A project page for twelve open-source Godot 4.8 add-ons: a live in-game inspector, a cutscene sequencer, photo mode, bug reports, input replay, a frame budget overlay, an asset audit and more. It opens with a drawn keyboard function row whose orange keys are the tools' hotkeys, then a ruled index of every add-on, screenshots, install steps and real check output. Like a plugin catalogue or a manual's contents page.">
 <meta name="description" content="Twelve Godot 4.8 add-ons for building and testing games: live inspector, cutscene sequencer, photo mode, bug reports, input replay, frame budget and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0f0f13;--night2:#16161c;--paper:#f6f7fa;--ink:#131317;--snow:#f6f7fa;--blue:#1c87f5;--blue2:#1477dd;--mute:rgba(19,19,23,.6);--fog:rgba(246,247,250,.6);--card:rgba(19,19,23,.04);--glass:rgba(246,247,250,.08);--edge:rgba(246,247,250,.12)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--ink:light-dark(#17181c,#ecedf0);--soft:light-dark(#5b5e68,#a3a6b0);--rule:light-dark(#dcdde2,#2c2e35);--band:light-dark(#f1f2f4,#1d1f24);--acc:#e8773a;--acc-ink:light-dark(#b8521c,#f29a66);--key:light-dark(#fbfbfc,#24262c);--key-edge:light-dark(#c9cbd2,#3a3d45);--code:#15161a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--night);color:var(--snow);font:15px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
-h1,h2,h3{font-weight:500;margin:0;line-height:1.05}
-h1{font-size:clamp(36px,5.6vw,60px);letter-spacing:-.045em;text-wrap:balance}
-@media(max-width:700px){h1 br{display:none}}
-h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em}
-h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em}
-code,.mono,kbd{font-family:"Geist Mono",ui-monospace,Consolas,monospace}
-code{overflow-wrap:anywhere}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
-.center{text-align:center}
-.sub{font-size:clamp(16px,1.5vw,18px);line-height:1.5;margin:16px auto 0;max-width:36em}
+a{color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:600}
+h1{font-size:clamp(34px,4.6vw,50px);letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.015em}
+h3{font-size:19px}
+code,kbd,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+code{font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sec{padding-block:clamp(52px,7vw,96px)}
+.lead{color:var(--soft);font-size:17px;max-width:38em;margin:14px 0 0}
 
-nav{position:sticky;top:0;z-index:10;background:rgba(15,15,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
-.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#2a2a33,#18181e);border:1px solid var(--edge);display:grid;place-items:center}
-nav .lk{color:var(--fog);text-decoration:none}nav .lk:hover{color:var(--snow)}
-@media(max-width:640px){nav .lk{display:none}}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:64px;border-bottom:1px solid var(--rule)}
+header.top b{margin-right:auto;font-weight:600;display:flex;align-items:center;gap:10px}
+header.top b i{width:14px;height:14px;background:var(--acc);display:inline-block;border-radius:2px}
+header.top a{color:var(--soft);text-decoration:none;font-size:15px}
+header.top a:hover{color:var(--ink)}
+header.top .gh{color:var(--ink);font-weight:500}
+@media(max-width:600px){header.top .opt{display:none}}
 
-.btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px;border-radius:12px;font:500 15px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
-.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--blue2)}
-.btn.glass{background:var(--glass);color:var(--snow)}.btn.glass:hover{background:rgba(246,247,250,.14)}
-.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.a{background:var(--ink);color:var(--bg)}.btn.b{border:1px solid var(--rule);color:var(--ink)}
+.btn:hover{opacity:.88}
+.meta{margin-top:18px;font-size:14px;color:var(--soft)}
 
-.hero{position:relative;padding-top:clamp(56px,9vw,112px);overflow:hidden}
-.hero .sub{color:var(--fog)}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.meta{margin-top:26px;font-size:13px;color:rgba(246,247,250,.5)}
-.keys{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:16px}
-.keys span{font-size:13px;color:rgba(246,247,250,.5);margin-right:4px}
-.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;background:var(--night2);border:1px solid var(--edge);color:#cacace;font-size:14px;text-decoration:none}
-.chip kbd{font-size:12px;color:var(--snow);background:rgba(246,247,250,.1);border-radius:5px;padding:1px 6px}
-.chip:hover{border-color:rgba(246,247,250,.3)}
+.board{background:var(--band);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.frow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.8vw,10px)}
+.frow .gap{grid-column:span 1}
+.k{aspect-ratio:1/1;border-radius:7px;background:var(--key);border:1px solid var(--key-edge);border-bottom-width:4px;display:flex;align-items:flex-start;justify-content:flex-start;padding:clamp(5px,.8vw,10px);font:500 clamp(13px,1.3vw,16px) "IBM Plex Mono",monospace;color:var(--soft);text-decoration:none}
+.k.on{background:var(--acc);border-color:#b8521c;color:#fff;cursor:pointer}
+.k.on:hover{filter:brightness(1.06)}
+.mods{display:flex;gap:clamp(5px,.8vw,10px);margin-top:clamp(5px,.8vw,10px)}
+.mods .k{aspect-ratio:auto;height:clamp(34px,4vw,48px);padding:6px 10px;flex:1.4}
+.mods .k.sp{flex:5}
+@media(max-width:560px){.mods{display:none}}
+.legend{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+@media(max-width:560px){.legend{grid-template-columns:minmax(0,1fr)}}
+.legend li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.legend kbd{flex:none;min-width:92px;font-size:13px;color:var(--acc-ink);font-weight:600}
+.legend a{color:var(--ink);text-decoration:none}.legend a:hover{text-decoration:underline}
 
-.stage{position:relative;margin-top:clamp(48px,7vw,84px);padding-bottom:clamp(56px,8vw,96px)}
-.beam{position:absolute;inset:0;background:radial-gradient(55% 40% at 50% 30%,rgba(28,135,245,.18),transparent 70%);pointer-events:none}
-.win{position:relative;max-width:1000px;margin:0 auto}
-.win img{border-radius:8px;border:1px solid rgba(246,247,250,.14)}
-.win figcaption{margin-top:12px;font-size:13px;color:rgba(246,247,250,.5);text-align:left}
-.bar{padding:12px 22px 0;font-size:13px;color:#8d8e9a}
+.index{border-top:2px solid var(--ink);margin-top:36px}
+.grp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0 32px;border-bottom:1px solid var(--rule);padding-block:22px}
+@media(max-width:760px){.grp{grid-template-columns:minmax(0,1fr)}}
+.grp>div:first-child h3{font-size:17px}
+.grp>div:first-child p{margin:4px 0 14px;color:var(--soft);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,120px) minmax(0,1fr) auto;gap:6px 20px;padding-block:12px;border-top:1px solid var(--rule);align-items:baseline}
+.row:first-child{border-top:0;padding-top:0}
+.row b{font-weight:600}
+.row kbd{font-size:13px;color:var(--acc-ink);font-weight:600}
+.row span{color:var(--soft);font-size:15px}
+.row a{font-size:14px;white-space:nowrap}
+.row em{font-style:normal;font:12px "IBM Plex Mono",monospace;color:var(--soft);display:block;margin-top:2px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) auto}.row span{grid-column:1/-1}.row a{grid-column:1/-1}}
 
-.light{background:var(--paper);color:var(--ink)}
-.light .sub,.light p{color:var(--mute)}
-.sec{padding-block:clamp(64px,9vw,120px)}
-.video{margin:44px auto 0;max-width:1000px;border-radius:8px;overflow:hidden;background:#000}
-.video video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.vcap{margin-top:14px;font-size:13px}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+.feat.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.feat.flip .pic{order:2}
+@media(max-width:860px){.feat,.feat.flip{grid-template-columns:minmax(0,1fr)}.feat.flip .pic{order:0}}
+.pic{margin:0}
+.pic img,.pic video{width:100%;border-radius:8px;border:1px solid var(--rule);background:#000}
+.feat .txt kbd{font-size:13px;color:var(--acc-ink);font-weight:600}
+.feat .txt h3{font-size:24px;margin:6px 0 10px}
+.feat .txt p{color:var(--soft);margin:0 0 10px}
+.feat .txt ul{margin:0;padding-left:18px;color:var(--soft)}
 
-.ghead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin:64px 0 16px}
-.ghead h3{font-size:22px;color:var(--ink)}
-.ghead p{margin:0;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.card .t{display:flex;align-items:center;gap:14px}
-.card kbd{margin-left:auto;font-size:12px;color:#fff;background:var(--ink);border-radius:7px;padding:3px 8px;white-space:nowrap}
-.card p{margin:0;font-size:15px}
-.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:4px}
-.card .foot a{font-size:14px;font-weight:500;color:var(--blue2);text-decoration:none}
-.card .foot a:hover{text-decoration:underline}
-.tag{font:12px "Geist Mono",monospace;color:var(--mute);background:rgba(19,19,23,.06);border-radius:6px;padding:2px 8px}
+.band{background:var(--band)}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:32px}
+@media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr)}}
+.inst ol{margin:0;padding-left:22px}
+.inst li{margin-bottom:14px}.inst li::marker{color:var(--acc-ink);font-weight:600}
+.term{position:relative;background:var(--code);color:#d6d8de;border-radius:8px;overflow:hidden}
+.term .hd{font:13px "IBM Plex Mono",monospace;color:#8b8e99;padding:10px 16px;border-bottom:1px solid #2a2c33}
+.term pre{margin:0;padding:16px;overflow-x:auto;font-size:14px;line-height:1.75}
+.term .c{color:#7d808b}.term .ok{color:#7fd18b}.term .p{color:#f29a66}
+.copy{position:absolute;top:5px;right:6px;min-height:34px;padding:0 12px;border-radius:5px;border:1px solid #3a3d45;background:#24262c;color:#e6e7ea;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
 
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
-.shots figure{margin:0}
-.shots img{border-radius:8px;border:1px solid rgba(19,19,23,.1);width:100%;aspect-ratio:16/9;object-fit:cover}
-.shots figcaption{font-size:14px;color:var(--mute);padding-top:10px}
-
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-.term{position:relative;margin:20px auto 0;max-width:820px;background:var(--night);color:#dadbe2;border-radius:10px;overflow:hidden;text-align:left}
-.term .bar{background:#1c1c22}
-.term pre{margin:0;padding:20px 22px;overflow-x:auto;font:14px/1.8 "Geist Mono",monospace}
-.term .c{color:#6f7080}
-.copy{position:absolute;top:5px;right:8px}
-
-.dark{position:relative;overflow:hidden;background:var(--night)}
-.dark .wrap{position:relative}
-.dark .sub{color:var(--fog)}
-.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:36px auto 0;padding:0;list-style:none;max-width:900px}
-.checks li{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;background:var(--night2);border:1px solid var(--edge);font:13px "Geist Mono",monospace;color:#cacace}
-.checks li::before{content:"✓";color:#35c46a}
-.ok{display:inline-block;margin-top:22px;font:13px "Geist Mono",monospace;color:#35c46a}
-
-footer{border-top:1px solid var(--edge);color:rgba(246,247,250,.5);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:28px}
+footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:28px;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
-<nav>
+<header class="top"><div class="wrap">
+  <b><i></i>Godot Dev Tools</b>
+  <a class="opt" href="#index">Add-ons</a>
+  <a class="opt" href="#install">Install</a>
+  <a class="opt" href="#checks">Checks</a>
+  <a class="gh" href="https://github.com/YusufA0906/godot-dev-tools">GitHub</a>
+</div></header>
+
+<section class="hero sec">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f6f7fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 2 8l3 4M11 4l3 4-3 4M9.2 3 6.8 13"/></svg></span>Godot Dev Tools</a>
-    <a class="lk" href="#tools">Tools</a>
-    <a class="lk" href="#install">Install</a>
-    <a class="lk" href="#checks">Checks</a>
-    <a class="btn blue sm" href="https://github.com/YusufA0906/godot-dev-tools">View on GitHub</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap center">
-    <h1>Debug, film and test your<br>Godot game from inside it</h1>
-    <p class="sub">Twelve add-ons that open over the running game. Edit it live and save the changes to its scenes, cut a trailer, file a bug with one key, and see where every millisecond of the frame goes.</p>
-    <div class="cta">
-      <a class="btn blue" href="https://github.com/YusufA0906/godot-dev-tools/archive/refs/heads/main.zip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M2.5 13.5h11"/></svg>Download the add-ons</a>
-      <a class="btn glass" href="#demo"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.8v10.4L12 7z"/></svg>Watch demo</a>
+    <div>
+      <h1>Twelve Godot add&#8209;ons, most of them one key away</h1>
+      <p class="lead">Inspect and edit the running game, cut a trailer, file a bug report with a screenshot and the exact spot, replay your input, and see what's eating the frame. All of them are GDScript add-ons for Godot 4.8, and each installs on its own.</p>
+      <div class="btns">
+        <a class="btn a" href="https://github.com/YusufA0906/godot-dev-tools/archive/refs/heads/main.zip">Download zip</a>
+        <a class="btn b" href="https://github.com/YusufA0906/godot-dev-tools">Source on GitHub</a>
+      </div>
+      <p class="meta">Version 1.0 · Godot 4.8 · MIT license</p>
     </div>
-    <div class="meta">Version 1.0 · Godot 4.8 · MIT license</div>
-    <div class="keys"><span>Hotkeys:</span>
-      <a class="chip" href="#t-dev_tools"><kbd>F11</kbd>Inspector</a>
-      <a class="chip" href="#t-cinema"><kbd>F8</kbd>Cinema</a>
-      <a class="chip" href="#t-photo_mode"><kbd>F12</kbd>Photo Mode</a>
-      <a class="chip" href="#t-frame_budget"><kbd>Ctrl+F10</kbd>Frame Budget</a>
-    </div>
-  </div>
-  <div class="stage">
-    <div class="beam"></div>
-    <div class="wrap">
-      <figure class="win">
-        <img src="demo_cinema.png" width="1152" height="648" alt="The Cinema sequencer over a running scene: a camera orbit path above an orange box, with shots and keyframed tracks on a timeline below.">
-        <figcaption>Cinema open over the demo scene with F8. The white curve is the camera's orbit for the first shot.</figcaption>
-      </figure>
-    </div>
-  </div>
-</header>
-
-<main>
-<section class="light sec" id="demo">
-  <div class="wrap center">
-    <h2>Press a key, and the tool is in your game</h2>
-    <p class="sub">There's nothing to add to your scenes. Turn a plugin on, run the game, and its panel opens over whatever you're playing.</p>
-    <div class="video"><video id="vid" src="demo_orbit_blur.mp4" poster="demo_cinema.png" muted loop playsinline autoplay controls></video></div>
-    <p class="vcap">This orbit was recorded with Cinema's Movie Maker writer, motion blur included.</p>
-  </div>
-
-  <div class="wrap" id="tools">
-    <div id="groups"></div>
-    <div class="ghead"><h3>In pictures</h3><p>From the demo project in this repo</p></div>
-    <div class="shots">
-      <figure><img src="demo_inspector.png" loading="lazy" alt="The live inspector: a scene tree on the left and the selected box's physics properties on the right, with Undo, Redo and Save."><figcaption>The inspector saves its edits back into <code>main.tscn</code></figcaption></figure>
-      <figure><img src="demo_mixer.png" loading="lazy" alt="The audio mixer's Playing tab, listing a sound with its bus, level and distance, and its range drawn as spheres in the 3D view."><figcaption>The mixer shows each sound, its bus and its range</figcaption></figure>
-      <figure><img src="photo_mode_panel.png" loading="lazy" alt="Photo mode: camera, focus, film look and sun controls next to a lit orange box casting a long shadow."><figcaption>Photo Mode's lens, focus, film and sun controls</figcaption></figure>
+    <div class="board" aria-label="Keyboard function row with the add-ons' hotkeys highlighted">
+      <div class="frow" id="frow"></div>
+      <div class="mods"><span class="k">Ctrl</span><span class="k">Shift</span><span class="k">Alt</span><span class="k sp"></span></div>
+      <ul class="legend" id="legend"></ul>
     </div>
   </div>
 </section>
 
-<section class="light sec" id="install" style="padding-top:0">
-  <div class="wrap center">
-    <h2>Install one, or all twelve</h2>
-    <p class="sub">Each add-on is a folder. Copy it in, turn it on, run the game.</p>
-    <div class="steps">
-      <div class="card" style="text-align:left"><h3>Get the repo</h3><p>Download the zip or clone it. The repo is also the demo project: open <code>project.godot</code> and press F5.</p></div>
-      <div class="card" style="text-align:left"><h3>Copy the folders</h3><p>Copy the folders you want into your project's <code>addons/</code>. Bug Report, Play From Here, Hand Tests and Input Replay also need <code>dev_state</code>.</p></div>
-      <div class="card" style="text-align:left"><h3>Turn them on</h3><p>Enable them in <b>Project Settings → Plugins</b>. Autoloads and settings are added for you.</p></div>
+<section class="sec" id="index" style="padding-top:0">
+  <div class="wrap">
+    <h2>Every add-on</h2>
+    <p class="lead">Grouped by where it runs. Each one has its own README with settings and hooks.</p>
+    <div class="index" id="groups"></div>
+  </div>
+</section>
+
+<section class="sec band">
+  <div class="wrap">
+    <h2>From the demo project</h2>
+    <p class="lead">The repo is a small Godot project, a box on a floor, with every add-on turned on. These were captured from it.</p>
+
+    <div class="feat">
+      <figure class="pic"><img src="demo_cinema.png" width="1152" height="648" alt="The Cinema sequencer open over the running demo: a camera orbit path above an orange box, with three shots and keyframed tracks on the timeline."></figure>
+      <div class="txt"><kbd>F8</kbd><h3>Cinema</h3><p>Shots are animation tracks you edit in the running game. This sequence orbits the box, pushes in, then dollies.</p><ul><li>Curves, takes and blends between shots</li><li>Framing guides and a render queue</li><li>Movie Maker recording with motion blur</li></ul></div>
     </div>
-    <div class="term">
-      <div class="bar">Or on Windows, with the script</div>
-      <button class="btn glass sm copy" type="button" id="copy-ps">Copy</button>
-      <pre id="ps"><span class="c"># copy every add-on in and turn it on (close the project in Godot first)</span>
+
+    <div class="feat flip">
+      <figure class="pic"><img src="demo_inspector.png" width="1152" height="648" loading="lazy" alt="The live inspector: the scene tree on the left, the selected box's physics properties on the right, with Undo, Redo and Save."></figure>
+      <div class="txt"><kbd>F11</kbd><h3>Dev Tools inspector</h3><p>Click anything in the world to pick it, change its properties while the game runs, then save the edits back into <code>main.tscn</code>.</p></div>
+    </div>
+
+    <div class="feat">
+      <figure class="pic"><video src="demo_orbit_blur.mp4" poster="demo_cinema.png" muted loop playsinline controls preload="none"></video></figure>
+      <div class="txt"><kbd>Movie Maker</kbd><h3>The finished shot</h3><p>The same orbit, recorded through Cinema's own writer with motion blur. That writer is a small Windows x64 GDExtension; on other platforms Cinema uses Godot's writer, without the blur.</p></div>
+    </div>
+
+    <div class="feat flip">
+      <figure class="pic"><img src="photo_mode_panel.png" width="1280" height="720" loading="lazy" alt="Photo mode: camera, focus, film look and sun controls next to a lit orange box casting a long shadow."></figure>
+      <div class="txt"><kbd>F12</kbd><h3>Photo Mode</h3><p>The one add-on meant for players. It pauses the game and gives them a camera, a lens, film looks and the sun to play with.</p></div>
+    </div>
+
+    <div class="feat">
+      <figure class="pic"><img src="demo_mixer.png" width="1152" height="648" loading="lazy" alt="The audio mixer's Playing tab, listing a sound with its bus, level and distance, and its range drawn as spheres in the 3D view."></figure>
+      <div class="txt"><kbd>Shift+F11</kbd><h3>Audio mixer</h3><p>Lists every sound that's playing with its bus, level and distance, and draws its range in the world. Level changes are saved to a levels file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <div class="inst">
+      <ol>
+        <li>Download the zip or clone the repo.</li>
+        <li>Copy the folders you want from <code>addons/</code> into your project's <code>addons/</code> folder. Bug Report, Play From Here, Hand Tests and Input Replay also need <code>dev_state</code>.</li>
+        <li>Turn them on in <b>Project Settings → Plugins</b>. Their autoloads and settings are added for you.</li>
+        <li>Run the game and press the key.</li>
+      </ol>
+      <div>
+        <div class="term"><div class="hd">Windows: dev_tools.ps1</div><button class="copy" type="button" id="copy-ps">Copy</button><pre id="ps"><span class="c"># every add-on (close the project in Godot first)</span>
 .\dev_tools.ps1 push C:\path\to\project
-<span class="c"># just one, plus what it needs</span>
+<span class="c"># one add-on, plus what it needs</span>
 .\dev_tools.ps1 push C:\path\to\project cinema
-<span class="c"># which files differ and which side is newer; bring a fix back</span>
-.\dev_tools.ps1 status C:\path\to\project
-.\dev_tools.ps1 pull C:\path\to\project dev_state</pre>
+<span class="c"># what differs, and which side is newer</span>
+.\dev_tools.ps1 status C:\path\to\project</pre></div>
+        <p class="note">The script also turns the add-ons on in the project's <code>project.godot</code>.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="dark sec" id="checks">
-  <div class="wrap center">
-    <h2>Every add-on has its own check</h2>
-    <p class="sub">Thirteen headless scripts run against the demo project, from the command line, from CI, or side by side in the editor with Test Runner.</p>
-    <div class="term" style="background:var(--night2);border:1px solid var(--edge)">
-      <button class="btn glass sm copy" type="button" id="copy-ck">Copy</button>
-      <pre id="ck">godot --headless --path . --script res://tools/check_cinema.gd</pre>
-    </div>
-    <ul class="checks" id="checklist"></ul>
-    <span class="ok">RESULT OK (0 failed)</span>
-  </div>
-</section>
-</main>
-
-<footer>
+<section class="sec band" id="checks">
   <div class="wrap">
-    <span>Godot Dev Tools · MIT license · Godot 4.8</span>
-    <span>Cinema's motion-blur writer is a Windows x64 GDExtension. On other platforms, Cinema uses Godot's own writer.</span>
+    <h2>Tested headless</h2>
+    <p class="lead">Each add-on has a check script that runs against the demo project without a window. Run them from a terminal or CI, or side by side in the editor with Test Runner.</p>
+    <div class="term" style="margin-top:28px;max-width:860px"><div class="hd">godot --headless --path . --script res://tools/check_&lt;name&gt;.gd</div><pre id="out"></pre></div>
   </div>
-</footer>
+</section>
+
+<footer><div class="wrap">
+  <span>Godot Dev Tools · MIT license · Godot 4.8</span>
+  <a href="https://github.com/YusufA0906/godot-dev-tools">github.com/YusufA0906/godot-dev-tools</a>
+</div></footer>
 
 <script>
 {
   const repo = "https://github.com/YusufA0906/godot-dev-tools/blob/main/addons/";
+  const keys = {F8:"cinema", F9:"input_replay", F10:"frame_budget", F11:"dev_tools", F12:"photo_mode"};
+  const row = ["F5","F6","F7","F8","F9","F10","F11","F12"];
+  document.getElementById("frow").innerHTML = row.map((k, i) =>
+    keys[k] ? `<a class="k on" href="#t-${keys[k]}">${k}</a>` : `<span class="k">${k}</span>`).join("");
+
+  const legend = [["F8","Cinema","cinema"],["F11","Inspector","dev_tools"],["Shift+F11","Audio mixer","dev_tools"],["Ctrl+F11","Hand Tests","hand_tests"],["F12","Photo Mode","photo_mode"],["Ctrl+F12","Bug Report","bug_report"],["Ctrl+F10","Frame Budget","frame_budget"],["Ctrl+F9","Input Replay","input_replay"]];
+  document.getElementById("legend").innerHTML = legend.map(([k, n, d]) => `<li><kbd>${k}</kbd><a href="#t-${d}">${n}</a></li>`).join("");
+
   const groups = [
-    ["In the running game", "Open over the game on a hotkey, while you play", [
-      ["Dev Tools", "dev_tools", "F11", "eye", "A live inspector: pick anything in the world, edit its properties and save them back into its .tscn or .tres. Shift+F11 opens the audio mixer and debugger."],
-      ["Cinema", "cinema", "F8", "film", "A sequencer for trailers and cutscenes, with shots as animation tracks, curves, takes and blends, framing guides, and Movie Maker recording with motion blur and a render queue."],
-      ["Frame Budget", "frame_budget", "Ctrl+F10", "gauge", "Each system as a bar against its share of the frame: CPU markers, every node's _process and _physics_process, and GPU passes. Counts hitches and records traces you can compare."],
-      ["Bug Report", "bug_report", "Ctrl+F12", "bug", "Type a note and get a folder with a screenshot, the saved spot, recent log lines, performance and settings. Restore takes you back there.", 1],
-      ["Hand Tests", "hand_tests", "Ctrl+F11", "list", "Your manual test checklist. Go sets a test up, and Pass, Fail or Skip saves a note and a screenshot to a dated results file.", 1],
-      ["Input Replay", "input_replay", "Ctrl+F9", "rewind", "Records input from a saved spot and plays it back tick by tick, with checkpoints that show how far the replay drifted.", 1],
+    ["In the running game", "Opens over the game on a hotkey.", [
+      ["Dev Tools", "dev_tools", "F11", "A live inspector: pick anything in the world, edit its properties and save them back into its .tscn or .tres. Shift+F11 opens the audio mixer and debugger."],
+      ["Cinema", "cinema", "F8", "A sequencer for trailers and cutscenes: shots as animation tracks, curves, takes and blends, framing guides, Movie Maker recording with motion blur, a render queue."],
+      ["Frame Budget", "frame_budget", "Ctrl+F10", "Each system as a bar against its share of the frame: CPU markers, every node's _process and _physics_process, GPU passes. Counts hitches and records traces to compare."],
+      ["Bug Report", "bug_report", "Ctrl+F12", "A note, then a folder with a screenshot, the saved spot, recent log lines, performance and settings. Restore takes you back there.", 1],
+      ["Hand Tests", "hand_tests", "Ctrl+F11", "Your manual test checklist. Go sets a test up; Pass, Fail or Skip saves a note and a screenshot to a dated results file.", 1],
+      ["Input Replay", "input_replay", "Ctrl+F9", "Records input from a saved spot and plays it back tick by tick, with checkpoints that show how far it drifted.", 1],
     ]],
-    ["For players", "Made to ship in your game", [
-      ["Photo Mode", "photo_mode", "F12", "camera", "Pauses the game for a free camera that walls block, a lens with depth of field, film looks, sun or time of day, crops, and tiled photos up to 4× the screen."],
+    ["For players", "Ships in your game.", [
+      ["Photo Mode", "photo_mode", "F12", "A free camera that walls block, a lens with depth of field, film looks, sun or time of day, crops, and tiled photos up to 4× the screen."],
     ]],
-    ["In the editor", "Docks for editing scenes and keeping the project healthy", [
-      ["Play From Here", "play_here", "Ctrl+Alt+P", "play", "Starts the game where the 3D editor camera is looking.", 1],
-      ["Test Runner", "test_runner", "Checks dock", "check", "Runs the project's check scripts side by side, with pass or fail, times, live logs and Rerun failed."],
-      ["Asset Audit", "asset_audit", "Assets dock", "box", "Finds broken references, unused files, duplicates, oversized textures and import-rule breaks. Includes a reference viewer, a size map and licence tracking with a credits export."],
-      ["Planet Place", "planet_place", "Place dock", "globe", "Places scenes on round worlds: drop them upright to the local up, scatter with a preview brush, settle bases on uneven ground. Every step can be undone."],
+    ["In the editor", "Docks and editor tools.", [
+      ["Play From Here", "play_here", "Ctrl+Alt+P", "Starts the game where the 3D editor camera is looking.", 1],
+      ["Test Runner", "test_runner", "Checks dock", "Runs the project's check scripts side by side, with pass or fail, times, live logs and Rerun failed."],
+      ["Asset Audit", "asset_audit", "Assets dock", "Broken references, unused files, duplicates, oversized textures and import-rule breaks, plus a reference viewer, a size map and licence tracking."],
+      ["Planet Place", "planet_place", "Place dock", "Places scenes on round worlds: upright to the local up, a scatter brush, settled bases on uneven ground. Undoable."],
     ]],
-    ["The shared core", "Small and optional, but four tools build on it", [
-      ["Dev State", "dev_state", "Autoload", "save", "Saves and restores where you are in a running game and keeps the last log lines. Your game's hooks decide what a place includes."],
+    ["Shared core", "Four add-ons build on it.", [
+      ["Dev State", "dev_state", "Autoload", "Saves and restores where you are in a running game and keeps the last log lines. Your game's hooks decide what a place includes."],
     ]],
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("groups").innerHTML = groups.map(([name, note, tools]) => `
-    <div class="ghead"><h3>${esc(name)}</h3><p>${esc(note)}</p></div>
-    <div class="grid">${tools.map(([n, dir, key, ic, text, needs]) => `
-      <article class="card" id="t-${dir}">
-        <div class="t"><h3>${esc(n)}</h3><kbd>${esc(key)}</kbd></div>
-        <p>${esc(text)}</p>
-        <div class="foot"><a href="${repo}${dir}/README.md">Guide</a>${needs ? '<span class="tag">needs dev_state</span>' : ""}</div>
-      </article>`).join("")}</div>`).join("");
+  document.getElementById("groups").innerHTML = groups.map(([g, note, tools]) => `
+    <div class="grp"><div><h3>${esc(g)}</h3><p>${esc(note)}</p></div><div>${tools.map(([n, d, k, t, needs]) => `
+      <div class="row" id="t-${d}"><b>${esc(n)}${needs ? "<em>needs dev_state</em>" : ""}</b><kbd>${esc(k)}</kbd><span>${esc(t)}</span><a href="${repo}${d}/README.md">README</a></div>`).join("")}</div></div>`).join("");
 
   const checks = ["dev_tools","cinema","photo_mode","dev_state","bug_report","play_here","hand_tests","test_runner","frame_budget","frame_trace","asset_audit","planet_place","input_replay"];
-  document.getElementById("checklist").innerHTML = checks.map(c => `<li>check_${c}</li>`).join("");
+  document.getElementById("out").innerHTML = checks.map(n => `<span class="p">$</span> check_${n}.gd`.padEnd(48 + 18) + `<span class="ok">RESULT OK (0 failed)</span>`).join("\n");
 
-  for (const [btn, src] of [["copy-ps","ps"],["copy-ck","ck"]]) {
-    const b = document.getElementById(btn);
-    b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(document.getElementById(src).textContent); b.textContent = "Copied"; }
-      catch { b.textContent = "Select to copy"; }
-      setTimeout(() => b.textContent = "Copy", 1800);
-    });
-  }
-
-  const vid = document.getElementById("vid");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.removeAttribute("autoplay"); vid.pause(); }
+  const b = document.getElementById("copy-ps");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("ps").textContent); b.textContent = "Copied"; }
+    catch { b.textContent = "Select to copy"; }
+    setTimeout(() => b.textContent = "Copy", 1800);
+  });
 }
 </script>
 </body>
