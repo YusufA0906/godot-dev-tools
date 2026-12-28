@@ -1,6 +1,6 @@
 # Godot Dev Tools
 
-![Glowing blue hotkeys in front of a game editor showing a camera path around an orange cube](docs/banner.jpg)
+![Five blue hotkeys in front of a game editor showing an orange cube, with inspector, frame budget and audio panels floating between them](docs/banner.jpg)
 
 I built these add-ons while working on a space game in Godot 4.8, then pulled them out into their own repo so I could use them in my other projects. There are twelve of them. Most open over the running game with a hotkey: an inspector that saves your edits back to the scene, a cutscene sequencer, a photo mode, bug reports, input replay, a frame-time overlay and a few editor docks.
 
