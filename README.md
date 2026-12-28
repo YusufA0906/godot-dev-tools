@@ -1,65 +1,64 @@
 # Godot Dev Tools
 
-Twelve add-ons for **Godot 4.8** that make building and testing a game faster: a live in-game inspector, a cutscene sequencer, a photo mode, one-key bug reports, input replay, a frame budget overlay, an asset audit and more. They're pure GDScript (Cinema also ships an optional native DLL), each one installs on its own, and every one has a headless check script.
+![Glowing blue hotkeys in front of a game editor showing a camera path around an orange cube](docs/banner.jpg)
 
-**[See all the tools on the showcase page →](https://yusufa0906.github.io/godot-dev-tools/)**
+I built these add-ons while working on a space game in Godot 4.8, then pulled them out into their own repo so I could use them in my other projects. There are twelve of them. Most open over the running game with a hotkey: an inspector that saves your edits back to the scene, a cutscene sequencer, a photo mode, bug reports, input replay, a frame-time overlay and a few editor docks.
 
-![Godot Dev Tools: glowing blue hotkeys in front of a game editor showing a camera path around an orange cube](docs/banner.jpg)
+They're all GDScript and you can install any one of them on its own. Each one has a check script that runs headless.
 
-## The add-ons
+Screenshots and a quick tour: https://yusufa0906.github.io/godot-dev-tools/
+
+## What's in here
 
 | Add-on | Key | What it does |
 |---|---|---|
-| [Dev Tools](addons/dev_tools/README.md) | F11 / Shift+F11 | A live inspector: edit anything in the running game and save it back into its `.tscn` / `.tres`. Also an audio mixer and debugger. |
-| [Cinema](addons/cinema/README.md) | F8 | A sequencer for trailers and cutscenes: shots as animation tracks, curves, takes and blends, framing guides, Movie Maker recording with motion blur, and a render queue. |
-| [Photo Mode](addons/photo_mode/README.md) | F12 | A photo mode for players: a free camera that walls block, a lens with depth of field, film looks, the sun or time of day, crops, and tiled photos up to 4× the screen. |
-| [Dev State](addons/dev_state/README.md) | — | Saves and restores where you are in a running game and keeps the last log lines (`DevLog`). Several add-ons below build on it. |
-| [Bug Report](addons/bug_report/README.md) | Ctrl+F12 | Type a note and get a folder with a screenshot, the saved state, recent logs, performance numbers and settings. **Restore** takes you back to that spot. |
-| [Play From Here](addons/play_here/README.md) | Ctrl+Alt+P | Editor-only. Starts the game where the 3D editor camera is. |
-| [Hand Tests](addons/hand_tests/README.md) | Ctrl+F11 | A checklist of manual tests. **Go** sets one up; Pass / Fail / Skip saves a note and a screenshot to a dated results file. |
-| [Test Runner](addons/test_runner/README.md) | — | Editor-only. A Checks dock that runs the project's check scripts side by side, with pass / fail, times, live logs and **Rerun failed**. |
-| [Frame Budget](addons/frame_budget/README.md) | Ctrl+F10 | Draws each system against its share of the frame (CPU markers, `_process` and `_physics_process`, GPU passes) and counts hitches. Ctrl+Shift+F10 records a trace for the editor's Traces dock. |
-| [Asset Audit](addons/asset_audit/README.md) | — | Editor-only. Finds broken references, unused files, duplicates, oversized textures and import-rule breaks. Includes a reference viewer, a size map and licence tracking. |
-| [Planet Place](addons/planet_place/README.md) | — | Editor-only. Places scenes on round worlds: drop upright to the local up, a scatter brush, base settling and re-aligning. Every step can be undone. |
-| [Input Replay](addons/input_replay/README.md) | Ctrl+F9 | Records input from a saved Dev State and replays it tick by tick, with drift checkpoints. |
+| [Dev Tools](addons/dev_tools/README.md) | F11, Shift+F11 | Click something in the running game, change its properties, and save them back into the `.tscn` or `.tres`. Shift+F11 opens an audio mixer. |
+| [Cinema](addons/cinema/README.md) | F8 | Sequencer for trailers and cutscenes. Shots are animation tracks, with curves, takes, blends and a render queue. It records through Movie Maker with motion blur. |
+| [Photo Mode](addons/photo_mode/README.md) | F12 | A photo mode for players: free camera, depth of field, film looks, sun position, and photos up to 4× screen size. |
+| [Dev State](addons/dev_state/README.md) | | Saves and restores where you are in the game, and keeps the last log lines. Several of the others use it. |
+| [Bug Report](addons/bug_report/README.md) | Ctrl+F12 | Type a note and it saves a folder with a screenshot, your position, recent logs, performance and settings. You can jump back to that spot later. |
+| [Play From Here](addons/play_here/README.md) | Ctrl+Alt+P | Starts the game where the 3D editor camera is. |
+| [Hand Tests](addons/hand_tests/README.md) | Ctrl+F11 | A checklist for manual testing. Each test can set itself up, and pass, fail or skip results go to a dated file with screenshots. |
+| [Test Runner](addons/test_runner/README.md) | | An editor dock that runs your check scripts in parallel and shows which ones failed. |
+| [Frame Budget](addons/frame_budget/README.md) | Ctrl+F10 | Shows how much of the frame each system takes (CPU and GPU) and counts hitches. Ctrl+Shift+F10 records a trace you can open in the editor. |
+| [Asset Audit](addons/asset_audit/README.md) | | An editor dock that finds broken references, unused files, duplicates and oversized textures, and tracks asset licences. |
+| [Planet Place](addons/planet_place/README.md) | | Places objects on round planets in the editor, standing upright to the local up. Has a scatter brush, and everything can be undone. |
+| [Input Replay](addons/input_replay/README.md) | Ctrl+F9 | Records your input from a saved spot and plays it back tick by tick. Handy for repeating a bug or a performance run. |
 
-The dev-time add-ons stay out of shipped games: they run from the editor, and some can be turned on in an exported build with a launch flag (`--dev-console`). Each README has the details. Photo Mode is the exception: it's made for players and works in exported games.
+The dev add-ons stay out of exported builds, though a few can be switched on in an export with the `--dev-console` launch flag. Photo Mode is the exception, since it's meant for players.
 
-## Install
+## Installing
 
-**One add-on:** copy its folder from `addons/` into your project's `addons/`, then turn it on in **Project Settings → Plugins**. Bug Report, Play From Here, Hand Tests and Input Replay also need `addons/dev_state/`.
+Copy the add-on's folder from `addons/` into your project's `addons/`, then enable it in Project Settings → Plugins. Bug Report, Play From Here, Hand Tests and Input Replay also need `dev_state`.
 
-**With the script (Windows):** `dev_tools.ps1` copies add-ons into a project and turns them on in its `project.godot`. Close that project in the editor first.
-
-```powershell
-.\dev_tools.ps1 push C:\path\to\project              # every add-on
-.\dev_tools.ps1 push C:\path\to\project cinema       # just one (plus what it needs)
-.\dev_tools.ps1 status C:\path\to\project            # which files differ, and which side is newer
-.\dev_tools.ps1 pull C:\path\to\project dev_state    # bring a fix made in a project back here
-```
-
-## The demo project
-
-This repo is itself a small Godot project: a camera and a box on a floor, with every add-on turned on. Open `project.godot` in Godot 4.8 and press F5. It also contains a demo sequence (`cinematics/demo_orbit.tres`) and the check scripts in `tools/`.
-
-## Checks
-
-Every add-on has a headless check script. Point `godot` at your Godot 4.8 editor binary:
+On Windows there's also a script that copies add-ons in and enables them for you. Close the project in Godot first.
 
 ```powershell
-godot --headless --path . --script res://tools/check_dev_tools.gd
+.\dev_tools.ps1 push C:\path\to\project            # all of them
+.\dev_tools.ps1 push C:\path\to\project cinema     # one (plus anything it needs)
+.\dev_tools.ps1 status C:\path\to\project          # see what's different
+.\dev_tools.ps1 pull C:\path\to\project dev_state  # copy a fix back here
 ```
 
-The scripts are `check_dev_tools`, `check_cinema`, `check_photo_mode`, `check_dev_state`, `check_bug_report`, `check_play_here`, `check_hand_tests`, `check_test_runner`, `check_frame_budget`, `check_frame_trace`, `check_asset_audit`, `check_planet_place` and `check_input_replay`. Run `check_input_replay` with `--fixed-fps 60`. Each one prints `RESULT OK (0 failed)` when it passes. The Test Runner add-on runs them all from the editor.
+## Trying it out
 
-## Cinema's native writer
+The repo itself is a small Godot project: a box on a floor, with every add-on enabled. Open `project.godot` in Godot 4.8 and press F5.
 
-Cinema ships a small GDExtension for motion-blurred Movie Maker output (`addons/cinema/bin`, Windows x64). Without it, Cinema still works, just without the blur writer. To rebuild it, see `addons/cinema/native/build.ps1`.
+## Tests
 
-## Planned
+Every add-on has a script in `tools/` that checks it without opening a window:
 
-The design notes for these add-ons, plus two that aren't built yet (a music director and playtest heatmaps), are in [docs/addons_spec.md](docs/addons_spec.md).
+```powershell
+godot --headless --path . --script res://tools/check_cinema.gd
+```
+
+Swap in the name of the add-on you want to check. `check_input_replay` needs `--fixed-fps 60`. A passing run ends with `RESULT OK (0 failed)`. Test Runner can also run all of them from inside the editor.
+
+## Notes
+
+- Cinema's motion blur comes from a small Windows-only GDExtension in `addons/cinema/bin`. On other platforms Cinema still records, just without the blur. The source and build script are in `addons/cinema/native`.
+- Design notes, including two add-ons I haven't built yet (a music director and playtest heatmaps), are in [docs/addons_spec.md](docs/addons_spec.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT.
