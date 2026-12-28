@@ -2,7 +2,7 @@
 
 Twelve add-ons for **Godot 4.8** that make building and testing a game faster: a live in-game inspector, a cutscene sequencer, a photo mode, one-key bug reports, input replay, a frame budget overlay, an asset audit and more. They're pure GDScript (Cinema also ships an optional native DLL), each one installs on its own, and every one has a headless check script.
 
-**Showcase page:** `docs/index.html` (served by GitHub Pages)
+**[See all the tools on the showcase page →](https://yusufa0906.github.io/godot-dev-tools/)**
 
 ![Live inspector](docs/demo_inspector.png)
 
