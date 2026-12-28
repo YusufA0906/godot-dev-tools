@@ -4,7 +4,7 @@ Twelve add-ons for **Godot 4.8** that make building and testing a game faster: a
 
 **[See all the tools on the showcase page →](https://yusufa0906.github.io/godot-dev-tools/)**
 
-![Live inspector](docs/demo_inspector.png)
+![Godot Dev Tools: glowing blue hotkeys in front of a game editor showing a camera path around an orange cube](docs/banner.jpg)
 
 ## The add-ons
 
