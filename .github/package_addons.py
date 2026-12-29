@@ -67,6 +67,7 @@ def main() -> None:
     tag = sys.argv[1]
 
     DIST.mkdir(exist_ok=True)
+    (DIST / ".gdignore").touch()  # keeps Godot (and Asset Audit) out of it
     for old in DIST.glob("*.zip"):
         old.unlink()
 

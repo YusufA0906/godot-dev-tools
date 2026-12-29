@@ -6,6 +6,18 @@
 <title>Godot Dev Tools</title>
 <meta name="claude:search" content="A dark project page for twelve open-source Godot 4.8 add-ons: a live in-game inspector, a cutscene sequencer, photo mode, bug reports, input replay, a frame budget overlay, an asset audit and more. It opens with a drawn keyboard function row whose blue keys are the tools' hotkeys, then a ruled index of every add-on, screenshots, install steps and real check output. Like a plugin catalogue or a manual's contents page.">
 <meta name="description" content="Twelve Godot 4.8 add-ons for building and testing games: live inspector, cutscene sequencer, photo mode, bug reports, input replay, frame budget and more.">
+<link rel="canonical" href="https://yusufa0906.github.io/godot-dev-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Godot Dev Tools">
+<meta property="og:title" content="Godot Dev Tools: twelve add-ons for Godot 4.8">
+<meta property="og:description" content="A live inspector, a cutscene sequencer, a frame budget overlay, bug reports, input replay, photo mode and more. Free and MIT licensed; download one add-on or all of them.">
+<meta property="og:url" content="https://yusufa0906.github.io/godot-dev-tools/">
+<meta property="og:image" content="https://yusufa0906.github.io/godot-dev-tools/banner.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Five blue hotkeys in front of a game editor showing an orange cube">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0f13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2226%22%20height%3D%2226%22%20rx%3D%226%22%20fill%3D%22%230f5fb3%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2226%22%20height%3D%2222.5%22%20rx%3D%226%22%20fill%3D%22%231c87f5%22/%3E%3Cpath%20d%3D%22M8.5%2018.5%2015%2012%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2210%22%20r%3D%224.2%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M17.6%204.6%2022.4%209.4%2020.2%2011.6%2015.4%206.8z%22%20fill%3D%22%231c87f5%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +117,14 @@ header.top .gh{background:var(--acc);color:#fff;font-weight:600;padding:8px 14px
 .feat .txt p{color:var(--soft);margin:0 0 10px}
 .feat .txt ul{margin:0;padding-left:18px;color:var(--soft)}
 
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,48px) clamp(24px,3vw,40px);margin-top:clamp(56px,8vw,96px)}
+.more .wide{grid-column:1/-1}
+.more figcaption{margin-top:14px}
+.more figcaption kbd{font-size:13px;color:var(--acc-ink);font-weight:600}
+.more figcaption b{display:block;font-size:19px;margin:4px 0 6px}
+.more figcaption span{color:var(--soft);display:block;max-width:68ch}
+@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr)}}
+
 .band{background:var(--band)}
 .inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:32px}
 @media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr)}}
@@ -176,6 +196,17 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
     <div class="feat">
       <figure class="pic"><img src="demo_mixer.png" width="1152" height="648" loading="lazy" alt="The audio mixer's Playing tab, listing a sound with its bus, level and distance, and its range drawn as spheres in the 3D view."></figure>
       <div class="txt"><kbd>Shift+F11</kbd><h3>Audio mixer</h3><p>Lists every sound that's playing with its bus, level and distance, and draws its range in the world. Level changes are saved to a levels file.</p></div>
+    </div>
+
+    <div class="more">
+      <figure class="pic"><img src="demo_frame_budget.png" width="712" height="400" loading="lazy" alt="The Frame Budget overlay over the demo: bars for the frame, scripts, GPU, AI, Pathfinding and Audio, with Pathfinding red over its 0.8 ms budget and Audio amber close to it.">
+        <figcaption><kbd>Ctrl+F10</kbd><b>Frame Budget</b><span>Every system gets a bar against its share of the frame. Here Pathfinding has gone over budget and Audio is getting close.</span></figcaption></figure>
+      <figure class="pic"><img src="demo_bug_report.png" width="712" height="400" loading="lazy" alt="The Bug Report box over the demo, with a note typed in and the list of past reports below it, each with a date and its note.">
+        <figcaption><kbd>Ctrl+F12</kbd><b>Bug Report</b><span>Type a note and press Enter. Tab lists past reports; Restore puts you back where one was filed.</span></figcaption></figure>
+      <figure class="pic wide"><img src="demo_test_runner.png" width="1600" height="620" loading="lazy" alt="The Checks dock: the demo's 13 check scripts grouped by name, all passing with their times, and the Cinema check's log open on the right ending in RESULT OK.">
+        <figcaption><kbd>Checks dock</kbd><b>Test Runner</b><span>All 13 of the demo's checks, run side by side in the editor. Click one to read its log.</span></figcaption></figure>
+      <figure class="pic wide"><img src="demo_asset_audit.png" width="1600" height="300" loading="lazy" alt="The Assets dock's Problems tab: a level pointing at a deleted texture and a missing sound, and a 2100 pixel texture over the 2048 cap.">
+        <figcaption><kbd>Assets dock</kbd><b>Asset Audit</b><span>A scan of a small test folder: a level that points at two deleted files, and a texture over the size cap. The other tabs list unused files, duplicates, licences and sizes.</span></figcaption></figure>
     </div>
   </div>
 </section>
