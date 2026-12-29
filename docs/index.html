@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Godot Dev Tools</title>
-<meta name="claude:search" content="A dark project page for twelve open-source Godot 4.8 add-ons: a live in-game inspector, a cutscene sequencer, photo mode, bug reports, input replay, a frame budget overlay, an asset audit and more. It opens with a drawn keyboard function row whose blue keys are the tools' hotkeys, then a ruled index of every add-on, screenshots, install steps and real check output. Like a plugin catalogue or a manual's contents page.">
+<meta name="claude:search" content="A dark project page for twelve open-source Godot 4.8 add-ons: a live in-game inspector, a cutscene sequencer, photo mode, bug reports, input replay, a frame budget overlay, an asset audit and more. It opens with a short pitch and download buttons, then a ruled index of every add-on, screenshots, install steps and real check output. Like a plugin catalogue or a manual's contents page.">
 <meta name="description" content="Twelve Godot 4.8 add-ons for building and testing games: live inspector, cutscene sequencer, photo mode, bug reports, input replay, frame budget and more.">
 <link rel="canonical" href="https://yusufa0906.github.io/godot-dev-tools/">
 <meta property="og:type" content="website">
@@ -48,28 +48,12 @@ header.top a:hover{color:var(--ink)}
 header.top .gh{background:var(--acc);color:#fff;font-weight:600;padding:8px 14px;border-radius:9px}header.top .gh:hover{color:#fff;background:#1477dd}
 @media(max-width:600px){header.top .opt{display:none}}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{max-width:16em}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
 .btn.a{background:var(--acc);color:#fff}.btn.a:hover{background:#1477dd}.btn.b{background:rgba(246,247,250,.08);color:var(--ink)}.btn.b:hover{background:rgba(246,247,250,.14)}
 .meta{margin-top:18px;font-size:14px;color:var(--soft)}
 
-.board{background:var(--band);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
-.frow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.8vw,10px)}
-.frow .gap{grid-column:span 1}
-.k{aspect-ratio:1/1;border-radius:7px;background:var(--key);border:1px solid var(--key-edge);border-bottom-width:4px;display:flex;align-items:flex-start;justify-content:flex-start;padding:clamp(5px,.8vw,10px);font:500 clamp(13px,1.3vw,16px) "IBM Plex Mono",monospace;color:var(--soft);text-decoration:none}
-.k.on{background:var(--acc);border-color:#0f5fb3;color:#fff;cursor:pointer}
-.k.on:hover{filter:brightness(1.06)}
-.mods{display:flex;gap:clamp(5px,.8vw,10px);margin-top:clamp(5px,.8vw,10px)}
-.mods .k{aspect-ratio:auto;height:clamp(34px,4vw,48px);padding:6px 10px;flex:1.4}
-.mods .k.sp{flex:5}
-@media(max-width:560px){.mods{display:none}}
-.legend{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
-@media(max-width:560px){.legend{grid-template-columns:minmax(0,1fr)}}
-.legend li{display:flex;gap:10px;align-items:baseline;font-size:15px}
-.legend kbd{flex:none;min-width:92px;font-size:13px;color:var(--acc-ink);font-weight:600}
-.legend a{color:var(--ink);text-decoration:none}.legend a:hover{text-decoration:underline}
 
 .index{border-top:2px solid var(--ink);margin-top:36px}
 .grp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0 32px;border-bottom:1px solid var(--rule);padding-block:22px}
@@ -159,11 +143,6 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
         <a class="btn b" href="#index">Pick the ones you want</a>
       </div>
       <p class="meta"><span id="ver">Version 1.0</span> · Godot 4.8 · <a href="https://github.com/YusufA0906/godot-dev-tools/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/YusufA0906/godot-dev-tools">Source on GitHub</a></p>
-    </div>
-    <div class="board" aria-label="Keyboard function row with the add-ons' hotkeys highlighted">
-      <div class="frow" id="frow"></div>
-      <div class="mods"><span class="k">Ctrl</span><span class="k">Shift</span><span class="k">Alt</span><span class="k sp"></span></div>
-      <ul class="legend" id="legend"></ul>
     </div>
   </div>
 </section>
@@ -266,14 +245,6 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
 {
   const repo = "https://github.com/YusufA0906/godot-dev-tools/blob/main/addons/";
   const rel = "https://github.com/YusufA0906/godot-dev-tools/releases/latest/download/";
-  const keys = {F8:"cinema", F9:"input_replay", F10:"frame_budget", F11:"dev_tools", F12:"photo_mode"};
-  const row = ["F5","F6","F7","F8","F9","F10","F11","F12"];
-  document.getElementById("frow").innerHTML = row.map((k, i) =>
-    keys[k] ? `<a class="k on" href="#t-${keys[k]}">${k}</a>` : `<span class="k">${k}</span>`).join("");
-
-  const legend = [["F8","Cinema","cinema"],["F11","Inspector","dev_tools"],["Shift+F11","Audio mixer","dev_tools"],["Ctrl+F11","Hand Tests","hand_tests"],["F12","Photo Mode","photo_mode"],["Ctrl+F12","Bug Report","bug_report"],["Ctrl+F10","Frame Budget","frame_budget"],["Ctrl+F9","Input Replay","input_replay"]];
-  document.getElementById("legend").innerHTML = legend.map(([k, n, d]) => `<li><kbd>${k}</kbd><a href="#t-${d}">${n}</a></li>`).join("");
-
   const groups = [
     ["In the running game", "Opens over the game on a hotkey.", [
       ["Dev Tools", "dev_tools", "F11", "A live inspector: pick anything in the world, edit its properties and save them back into its .tscn or .tres. Shift+F11 opens the audio mixer and debugger."],
