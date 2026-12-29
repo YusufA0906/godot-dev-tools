@@ -64,14 +64,31 @@ header.top .gh{background:var(--acc);color:#fff;font-weight:600;padding:8px 14px
 @media(max-width:1100px){.grp{grid-template-columns:minmax(0,1fr)}}
 .grp>div:first-child h3{font-size:17px}
 .grp>div:first-child p{margin:4px 0 14px;color:var(--soft);font-size:14px}
-.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,120px) minmax(0,1fr) auto;gap:6px 20px;padding-block:12px;border-top:1px solid var(--rule);align-items:baseline}
+.row{display:grid;grid-template-columns:28px minmax(0,160px) minmax(0,110px) minmax(0,1fr) auto;gap:6px 18px;padding-block:12px;border-top:1px solid var(--rule);align-items:baseline}
 .row:first-child{border-top:0;padding-top:0}
 .row b{font-weight:600}
 .row kbd{font-size:13px;color:var(--acc-ink);font-weight:600}
 .row span{color:var(--soft);font-size:15px}
-.row a{font-size:14px;white-space:nowrap}
+.row .acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.row .acts a{font-size:14px;white-space:nowrap}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:8px;background:rgba(28,135,245,.14);color:#cfe5ff!important;text-decoration:none;font-weight:600}
+.dl:hover{background:rgba(28,135,245,.26)}
+.dl small{font:12px "IBM Plex Mono",monospace;color:var(--soft)}
+.pick{position:relative;width:28px;height:28px;align-self:center}
+.pick input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border-radius:5px;border:1.5px solid #4a4d57;background:var(--key);cursor:pointer;display:block}
+.pick input:checked{background:var(--acc);border-color:var(--acc)}
+.pick input:checked::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pick::before{content:"";position:absolute;inset:-9px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;padding:12px 14px;background:rgba(22,22,28,.94);backdrop-filter:blur(10px);border:1px solid var(--rule);border-radius:12px}
+.bar .count{color:var(--soft);font-size:14px;margin-right:auto}
+.bar button{font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer;border:0}
+.bar .btn{min-height:40px;padding:0 16px;font-size:14px}
+.bar .btn:disabled{opacity:.45;cursor:not-allowed}
+.bar .lnk{background:none;color:var(--acc-ink);min-height:40px;padding:0 4px}
+.status{flex-basis:100%;font-size:13px;color:var(--soft);margin:0}
+.status:empty{display:none}
 .row em{font-style:normal;font:12px "IBM Plex Mono",monospace;color:var(--soft);display:block;margin-top:2px}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) auto}.row span{grid-column:1/-1}.row a{grid-column:1/-1}}
+@media(max-width:760px){.row{grid-template-columns:28px minmax(0,1fr) auto}.row span{grid-column:2/-1}.row .acts{grid-column:2/-1;flex-direction:row;align-items:center;justify-content:space-between}}
 
 .feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,72px)}
 .feat.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
@@ -114,10 +131,10 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
       <h1>Twelve Godot add&#8209;ons, most of them one key away</h1>
       <p class="lead">Inspect and edit the running game, cut a trailer, file a bug report with a screenshot and the exact spot, replay your input, and see what's eating the frame. All of them are GDScript add-ons for Godot 4.8, and each installs on its own.</p>
       <div class="btns">
-        <a class="btn a" href="https://github.com/YusufA0906/godot-dev-tools/archive/refs/heads/main.zip">Download zip</a>
-        <a class="btn b" href="https://github.com/YusufA0906/godot-dev-tools">Source on GitHub</a>
+        <a class="btn a" id="dl-all" href="https://github.com/YusufA0906/godot-dev-tools/releases/latest/download/all-addons.zip">Download all add-ons</a>
+        <a class="btn b" href="#index">Pick the ones you want</a>
       </div>
-      <p class="meta">Version 1.0 · Godot 4.8 · MIT license</p>
+      <p class="meta"><span id="ver">Version 1.0</span> · Godot 4.8 · MIT license · <a href="https://github.com/YusufA0906/godot-dev-tools">Source on GitHub</a></p>
     </div>
     <div class="board" aria-label="Keyboard function row with the add-ons' hotkeys highlighted">
       <div class="frow" id="frow"></div>
@@ -162,7 +179,14 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
 <section class="sec" id="index">
   <div class="wrap">
     <h2>Every add-on</h2>
-    <p class="lead">Grouped by where it runs. Each one has its own README with settings and hooks.</p>
+    <p class="lead">Download any add-on on its own, or tick several and get them in one zip. Unzip into your project's root folder; everything lands in <code>addons/</code>. Add-ons that need Dev State come with it.</p>
+    <div class="bar" id="bar">
+      <span class="count" id="count">None selected</span>
+      <button class="lnk" type="button" id="sel-all">Select all</button>
+      <button class="lnk" type="button" id="sel-none">Clear</button>
+      <button class="btn a" type="button" id="dl-sel" disabled>Download selected</button>
+      <p class="status" id="status" role="status"></p>
+    </div>
     <div class="index" id="groups"></div>
   </div>
 </section>
@@ -172,8 +196,8 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
     <h2>Install</h2>
     <div class="inst">
       <ol>
-        <li>Download the zip or clone the repo.</li>
-        <li>Copy the folders you want from <code>addons/</code> into your project's <code>addons/</code> folder. Bug Report, Play From Here, Hand Tests and Input Replay also need <code>dev_state</code>.</li>
+        <li>Download an add-on above, or all of them, and unzip it into your project's root folder.</li>
+        <li>Or clone the repo and copy the folders you want from <code>addons/</code>. Bug Report, Play From Here, Hand Tests and Input Replay also need <code>dev_state</code>.</li>
         <li>Turn them on in <b>Project Settings → Plugins</b>. Their autoloads and settings are added for you.</li>
         <li>Run the game and press the key.</li>
       </ol>
@@ -206,6 +230,7 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
 <script>
 {
   const repo = "https://github.com/YusufA0906/godot-dev-tools/blob/main/addons/";
+  const rel = "https://github.com/YusufA0906/godot-dev-tools/releases/latest/download/";
   const keys = {F8:"cinema", F9:"input_replay", F10:"frame_budget", F11:"dev_tools", F12:"photo_mode"};
   const row = ["F5","F6","F7","F8","F9","F10","F11","F12"];
   document.getElementById("frow").innerHTML = row.map((k, i) =>
@@ -239,10 +264,87 @@ footer .wrap{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justif
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("groups").innerHTML = groups.map(([g, note, tools]) => `
     <div class="grp"><div><h3>${esc(g)}</h3><p>${esc(note)}</p></div><div>${tools.map(([n, d, k, t, needs]) => `
-      <div class="row" id="t-${d}"><b>${esc(n)}${needs ? "<em>needs dev_state</em>" : ""}</b><kbd>${esc(k)}</kbd><span>${esc(t)}</span><a href="${repo}${d}/README.md">README</a></div>`).join("")}</div></div>`).join("");
+      <div class="row" id="t-${d}"><label class="pick"><input type="checkbox" id="pick-${d}" value="${d}" aria-label="Select ${esc(n)}"></label><b>${esc(n)}${needs ? "<em>includes dev_state</em>" : ""}</b><kbd>${esc(k)}</kbd><span>${esc(t)}</span><div class="acts"><a class="dl" id="dl-${d}" href="${rel}${d}.zip">Download <small></small></a><a href="${repo}${d}/README.md">README</a></div></div>`).join("")}</div></div>`).join("");
 
   const checks = ["dev_tools","cinema","photo_mode","dev_state","bug_report","play_here","hand_tests","test_runner","frame_budget","frame_trace","asset_audit","planet_place","input_replay"];
   document.getElementById("out").innerHTML = checks.map(n => `<span class="p">$</span> check_${n}.gd`.padEnd(48 + 18) + `<span class="ok">RESULT OK (0 failed)</span>`).join("\n");
+
+  const $ = id => document.getElementById(id);
+  const kb = n => n < 1e6 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  const boxes = [...document.querySelectorAll(".pick input")];
+  let man = null;
+
+  fetch("addons.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(m => {
+    if (!m) return;
+    man = m;
+    $("ver").textContent = "Version " + m.version;
+    $("dl-all").textContent = `Download all add-ons (${kb(m.all.size)})`;
+    for (const a of m.addons) {
+      const s = $("dl-" + a.id)?.querySelector("small");
+      if (s) s.textContent = `v${a.version} · ${kb(a.size)}`;
+    }
+  }).catch(() => {});
+
+  const chosen = () => boxes.filter(b => b.checked).map(b => b.value);
+  const refresh = () => {
+    const n = chosen().length;
+    $("count").textContent = n ? `${n} selected` : "None selected";
+    $("dl-sel").disabled = !n;
+    $("dl-sel").textContent = n ? `Download ${n} as one zip` : "Download selected";
+  };
+  boxes.forEach(b => b.addEventListener("change", refresh));
+  $("sel-all").addEventListener("click", () => { boxes.forEach(b => b.checked = true); refresh(); });
+  $("sel-none").addEventListener("click", () => { boxes.forEach(b => b.checked = false); refresh(); });
+
+  const loadZipLib = () => window.JSZip ? Promise.resolve() : new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    s.onload = ok; s.onerror = () => fail(new Error("couldn't load the zip library"));
+    document.head.appendChild(s);
+  });
+
+  $("dl-sel").addEventListener("click", async () => {
+    const btn = $("dl-sel"), st = $("status");
+    const ids = chosen();
+    if (!ids.length) return;
+    btn.disabled = true;
+    try {
+      if (!man) throw new Error("the add-on list didn't load");
+      const byId = Object.fromEntries(man.addons.map(a => [a.id, a]));
+      const want = new Set(ids);
+      ids.forEach(id => (byId[id]?.needs || []).forEach(n => want.add(n)));
+      const files = [...want].flatMap(id => byId[id]?.files || []);
+      st.textContent = "Getting ready…";
+      await loadZipLib();
+      const zip = new JSZip();
+      const base = `https://raw.githubusercontent.com/YusufA0906/godot-dev-tools/${man.tag}/`;
+      let done = 0;
+      const queue = files.slice();
+      const worker = async () => {
+        while (queue.length) {
+          const f = queue.shift();
+          const r = await fetch(base + f.split("/").map(encodeURIComponent).join("/"));
+          if (!r.ok) throw new Error(`couldn't fetch ${f} (${r.status})`);
+          zip.file(f, await r.arrayBuffer());
+          st.textContent = `Fetching files… ${++done} of ${files.length}`;
+        }
+      };
+      await Promise.all(Array.from({length: 6}, worker));
+      st.textContent = "Zipping…";
+      const blob = await zip.generateAsync({type: "blob", compression: "DEFLATE"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `godot-dev-tools-${man.version}-${ids.length === 1 ? ids[0] : ids.length + "-addons"}.zip`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      const extra = [...want].filter(id => !ids.includes(id));
+      st.textContent = `Done: ${kb(blob.size)}, ${files.length} files` + (extra.length ? ` (Dev State included).` : ".");
+    } catch (e) {
+      st.textContent = `Download failed: ${e.message}. You can still download each add-on on its own.`;
+    } finally {
+      refresh();
+    }
+  });
 
   const b = document.getElementById("copy-ps");
   b.addEventListener("click", async () => {

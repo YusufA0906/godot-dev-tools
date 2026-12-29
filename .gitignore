@@ -16,3 +16,6 @@ addons/cinema/native/godot-cpp/
 ~*.TMP
 Thumbs.db
 desktop.ini
+
+# Release zips built by .github/package_addons.py
+dist/

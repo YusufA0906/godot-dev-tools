@@ -1,0 +1,56 @@
+# Pushing a version tag (git tag v1.1 && git push origin v1.1) builds a zip
+# per add-on, publishes them as a GitHub release, and updates docs/addons.json
+# on main so the showcase page shows the new version and sizes.
+name: Release add-ons
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the zips
+        run: python .github/package_addons.py "$GITHUB_REF_NAME"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Each add-on as its own zip. Unzip into your project's root folder, then enable it in Project Settings → Plugins."
+            echo
+            echo "Bug Report, Play From Here, Hand Tests and Input Replay include Dev State, which they need."
+            echo
+            echo "\`all-addons.zip\` has all twelve."
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "Godot Dev Tools $GITHUB_REF_NAME" --notes-file notes.md --latest
+
+      - name: Update docs/addons.json on main
+        run: |
+          cp docs/addons.json /tmp/addons.json
+          git fetch origin main
+          git checkout main
+          cp /tmp/addons.json docs/addons.json
+          if git diff --quiet -- docs/addons.json; then
+            echo "docs/addons.json is already up to date"
+            exit 0
+          fi
+          git config user.name "YusufA0906"
+          git config user.email "82744338+YusufA0906@users.noreply.github.com"
+          git add docs/addons.json
+          git commit -m "Showcase page: add-on list for $GITHUB_REF_NAME"
+          git push origin main

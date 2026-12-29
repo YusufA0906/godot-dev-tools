@@ -29,7 +29,9 @@ The dev add-ons stay out of exported builds, though a few can be switched on in 
 
 ## Installing
 
-Copy the add-on's folder from `addons/` into your project's `addons/`, then enable it in Project Settings → Plugins. Bug Report, Play From Here, Hand Tests and Input Replay also need `dev_state`.
+Grab a single add-on from the [showcase page](https://yusufa0906.github.io/godot-dev-tools/#index) or the [latest release](https://github.com/YusufA0906/godot-dev-tools/releases/latest), or `all-addons.zip` for everything. Unzip it into your project's root folder (the files go into `addons/`), then enable it in Project Settings → Plugins. The zips for Bug Report, Play From Here, Hand Tests and Input Replay already include `dev_state`, which they need.
+
+If you cloned the repo, just copy the folders you want from `addons/` instead.
 
 On Windows there's also a script that copies add-ons in and enables them for you. Close the project in Godot first.
 
@@ -55,6 +57,8 @@ godot --headless --path . --script res://tools/check_cinema.gd
 Swap in the name of the add-on you want to check. `check_input_replay` needs `--fixed-fps 60`. A passing run ends with `RESULT OK (0 failed)`. Test Runner can also run all of them from inside the editor.
 
 ## Notes
+
+- To make a new release, push a version tag (`git tag v1.1`, then `git push origin v1.1`). A GitHub Action zips each add-on, publishes the release, and updates the versions and sizes on the showcase page.
 
 - Cinema's motion blur comes from a small Windows-only GDExtension in `addons/cinema/bin`. On other platforms Cinema still records, just without the blur. The source and build script are in `addons/cinema/native`.
 - Design notes, including two add-ons I haven't built yet (a music director and playtest heatmaps), are in [docs/addons_spec.md](docs/addons_spec.md).

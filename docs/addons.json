@@ -1,0 +1,280 @@
+{
+ "tag": "v1.0",
+ "version": "1.0",
+ "all": {
+  "size": 609167
+ },
+ "addons": [
+  {
+   "id": "asset_audit",
+   "name": "Asset Audit",
+   "version": "1.0",
+   "needs": [],
+   "size": 14622,
+   "files": [
+    "addons/asset_audit/README.md",
+    "addons/asset_audit/asset_audit.gd",
+    "addons/asset_audit/asset_audit.gd.uid",
+    "addons/asset_audit/audit_dock.gd",
+    "addons/asset_audit/audit_dock.gd.uid",
+    "addons/asset_audit/plugin.cfg",
+    "addons/asset_audit/plugin.gd",
+    "addons/asset_audit/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "bug_report",
+   "name": "Bug Report",
+   "version": "1.0",
+   "needs": [
+    "dev_state"
+   ],
+   "size": 15874,
+   "files": [
+    "addons/bug_report/README.md",
+    "addons/bug_report/bug_report.gd",
+    "addons/bug_report/bug_report.gd.uid",
+    "addons/bug_report/bug_report_hooks.gd",
+    "addons/bug_report/bug_report_hooks.gd.uid",
+    "addons/bug_report/plugin.cfg",
+    "addons/bug_report/plugin.gd",
+    "addons/bug_report/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "cinema",
+   "name": "Cinema",
+   "version": "1.0",
+   "needs": [],
+   "size": 452734,
+   "files": [
+    "addons/cinema/README.md",
+    "addons/cinema/bin/cinema_blur.windows.template_debug.x86_64.dll",
+    "addons/cinema/bin/cinema_blur.windows.template_release.x86_64.dll",
+    "addons/cinema/cinema.gd",
+    "addons/cinema/cinema.gd.uid",
+    "addons/cinema/cinema_blur.gdextension",
+    "addons/cinema/cinema_blur.gdextension.uid",
+    "addons/cinema/cinema_curves.gd",
+    "addons/cinema/cinema_curves.gd.uid",
+    "addons/cinema/cinema_director.gd",
+    "addons/cinema/cinema_director.gd.uid",
+    "addons/cinema/cinema_director.tscn",
+    "addons/cinema/cinema_editor.gd",
+    "addons/cinema/cinema_editor.gd.uid",
+    "addons/cinema/cinema_guides.gd",
+    "addons/cinema/cinema_guides.gd.uid",
+    "addons/cinema/cinema_render.gd",
+    "addons/cinema/cinema_render.gd.uid",
+    "addons/cinema/cinema_takes.gd",
+    "addons/cinema/cinema_takes.gd.uid",
+    "addons/cinema/cinema_timeline.gd",
+    "addons/cinema/cinema_timeline.gd.uid",
+    "addons/cinema/native/.gdignore",
+    "addons/cinema/native/CMakeLists.txt",
+    "addons/cinema/native/build.ps1",
+    "addons/cinema/native/src/cinema_frame_writer.cpp",
+    "addons/cinema/native/src/cinema_frame_writer.h",
+    "addons/cinema/native/src/register_cinema.cpp",
+    "addons/cinema/plugin.cfg",
+    "addons/cinema/plugin.gd",
+    "addons/cinema/plugin.gd.uid",
+    "addons/cinema/record/probe_writer.gd",
+    "addons/cinema/record/probe_writer.gd.uid",
+    "addons/cinema/record/record_cinematic.gd",
+    "addons/cinema/record/record_cinematic.gd.uid",
+    "addons/cinema/record/record_cinematic.sh",
+    "addons/cinema/record/render_queue.sh"
+   ]
+  },
+  {
+   "id": "dev_state",
+   "name": "Dev State",
+   "version": "1.0",
+   "needs": [],
+   "size": 6897,
+   "files": [
+    "addons/dev_state/README.md",
+    "addons/dev_state/dev_log.gd",
+    "addons/dev_state/dev_log.gd.uid",
+    "addons/dev_state/dev_state.gd",
+    "addons/dev_state/dev_state.gd.uid",
+    "addons/dev_state/dev_state_hooks.gd",
+    "addons/dev_state/dev_state_hooks.gd.uid",
+    "addons/dev_state/plugin.cfg",
+    "addons/dev_state/plugin.gd",
+    "addons/dev_state/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "dev_tools",
+   "name": "Dev Tools",
+   "version": "1.0",
+   "needs": [],
+   "size": 38078,
+   "files": [
+    "addons/dev_tools/README.md",
+    "addons/dev_tools/audio/sound_levels.gd",
+    "addons/dev_tools/audio/sound_levels.gd.uid",
+    "addons/dev_tools/dev_tools.gd",
+    "addons/dev_tools/dev_tools.gd.uid",
+    "addons/dev_tools/dev_tools_hooks.gd",
+    "addons/dev_tools/dev_tools_hooks.gd.uid",
+    "addons/dev_tools/inspector/inspector_saver.gd",
+    "addons/dev_tools/inspector/inspector_saver.gd.uid",
+    "addons/dev_tools/inspector/live_inspector.gd",
+    "addons/dev_tools/inspector/live_inspector.gd.uid",
+    "addons/dev_tools/mixer/audio_mixer.gd",
+    "addons/dev_tools/mixer/audio_mixer.gd.uid",
+    "addons/dev_tools/plugin.cfg",
+    "addons/dev_tools/plugin.gd",
+    "addons/dev_tools/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "frame_budget",
+   "name": "Frame Budget",
+   "version": "1.0",
+   "needs": [],
+   "size": 21118,
+   "files": [
+    "addons/frame_budget/README.md",
+    "addons/frame_budget/frame_budget.gd",
+    "addons/frame_budget/frame_budget.gd.uid",
+    "addons/frame_budget/frame_budget_hooks.gd",
+    "addons/frame_budget/frame_budget_hooks.gd.uid",
+    "addons/frame_budget/frame_budget_marks.gd",
+    "addons/frame_budget/frame_budget_marks.gd.uid",
+    "addons/frame_budget/frame_trace.gd",
+    "addons/frame_budget/frame_trace.gd.uid",
+    "addons/frame_budget/gpu_mark.gd",
+    "addons/frame_budget/gpu_mark.gd.uid",
+    "addons/frame_budget/plugin.cfg",
+    "addons/frame_budget/plugin.gd",
+    "addons/frame_budget/plugin.gd.uid",
+    "addons/frame_budget/trace_view.gd",
+    "addons/frame_budget/trace_view.gd.uid"
+   ]
+  },
+  {
+   "id": "hand_tests",
+   "name": "Hand Tests",
+   "version": "1.0",
+   "needs": [
+    "dev_state"
+   ],
+   "size": 17394,
+   "files": [
+    "addons/hand_tests/README.md",
+    "addons/hand_tests/hand_test_hooks.gd",
+    "addons/hand_tests/hand_test_hooks.gd.uid",
+    "addons/hand_tests/hand_tests.gd",
+    "addons/hand_tests/hand_tests.gd.uid",
+    "addons/hand_tests/plugin.cfg",
+    "addons/hand_tests/plugin.gd",
+    "addons/hand_tests/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "input_replay",
+   "name": "Input Replay",
+   "version": "1.0",
+   "needs": [
+    "dev_state"
+   ],
+   "size": 15077,
+   "files": [
+    "addons/input_replay/README.md",
+    "addons/input_replay/input_replay.gd",
+    "addons/input_replay/input_replay.gd.uid",
+    "addons/input_replay/plugin.cfg",
+    "addons/input_replay/plugin.gd",
+    "addons/input_replay/plugin.gd.uid",
+    "addons/input_replay/replay_hooks.gd",
+    "addons/input_replay/replay_hooks.gd.uid"
+   ]
+  },
+  {
+   "id": "photo_mode",
+   "name": "Photo Mode",
+   "version": "1.0",
+   "needs": [],
+   "size": 22980,
+   "files": [
+    "addons/photo_mode/README.md",
+    "addons/photo_mode/film_look.gdshader",
+    "addons/photo_mode/film_look.gdshader.uid",
+    "addons/photo_mode/photo_camera.gd",
+    "addons/photo_mode/photo_camera.gd.uid",
+    "addons/photo_mode/photo_guides.gd",
+    "addons/photo_mode/photo_guides.gd.uid",
+    "addons/photo_mode/photo_hooks.gd",
+    "addons/photo_mode/photo_hooks.gd.uid",
+    "addons/photo_mode/photo_looks.gd",
+    "addons/photo_mode/photo_looks.gd.uid",
+    "addons/photo_mode/photo_mode.gd",
+    "addons/photo_mode/photo_mode.gd.uid",
+    "addons/photo_mode/photo_panel.gd",
+    "addons/photo_mode/photo_panel.gd.uid",
+    "addons/photo_mode/plugin.cfg",
+    "addons/photo_mode/plugin.gd",
+    "addons/photo_mode/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "planet_place",
+   "name": "Planet Place",
+   "version": "1.0",
+   "needs": [],
+   "size": 10176,
+   "files": [
+    "addons/planet_place/README.md",
+    "addons/planet_place/place_dock.gd",
+    "addons/planet_place/place_dock.gd.uid",
+    "addons/planet_place/planet_place.gd",
+    "addons/planet_place/planet_place.gd.uid",
+    "addons/planet_place/plugin.cfg",
+    "addons/planet_place/plugin.gd",
+    "addons/planet_place/plugin.gd.uid",
+    "addons/planet_place/surface_hooks.gd",
+    "addons/planet_place/surface_hooks.gd.uid"
+   ]
+  },
+  {
+   "id": "play_here",
+   "name": "Play From Here",
+   "version": "1.0",
+   "needs": [
+    "dev_state"
+   ],
+   "size": 12201,
+   "files": [
+    "addons/play_here/README.md",
+    "addons/play_here/play_here.gd",
+    "addons/play_here/play_here.gd.uid",
+    "addons/play_here/play_here_hooks.gd",
+    "addons/play_here/play_here_hooks.gd.uid",
+    "addons/play_here/plugin.cfg",
+    "addons/play_here/plugin.gd",
+    "addons/play_here/plugin.gd.uid"
+   ]
+  },
+  {
+   "id": "test_runner",
+   "name": "Test Runner",
+   "version": "1.0",
+   "needs": [],
+   "size": 9758,
+   "files": [
+    "addons/test_runner/README.md",
+    "addons/test_runner/plugin.cfg",
+    "addons/test_runner/plugin.gd",
+    "addons/test_runner/plugin.gd.uid",
+    "addons/test_runner/test_runner.gd",
+    "addons/test_runner/test_runner.gd.uid",
+    "addons/test_runner/test_runner_dock.gd",
+    "addons/test_runner/test_runner_dock.gd.uid"
+   ]
+  }
+ ]
+}
