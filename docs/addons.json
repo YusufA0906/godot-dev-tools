@@ -2,7 +2,7 @@
  "tag": "v1.0",
  "version": "1.0",
  "all": {
-  "size": 609167
+  "size": 598131
  },
  "addons": [
   {
@@ -10,7 +10,7 @@
    "name": "Asset Audit",
    "version": "1.0",
    "needs": [],
-   "size": 14622,
+   "size": 14541,
    "files": [
     "addons/asset_audit/README.md",
     "addons/asset_audit/asset_audit.gd",
@@ -29,7 +29,7 @@
    "needs": [
     "dev_state"
    ],
-   "size": 15874,
+   "size": 15844,
    "files": [
     "addons/bug_report/README.md",
     "addons/bug_report/bug_report.gd",
@@ -46,7 +46,7 @@
    "name": "Cinema",
    "version": "1.0",
    "needs": [],
-   "size": 452734,
+   "size": 442387,
    "files": [
     "addons/cinema/README.md",
     "addons/cinema/bin/cinema_blur.windows.template_debug.x86_64.dll",
@@ -92,7 +92,7 @@
    "name": "Dev State",
    "version": "1.0",
    "needs": [],
-   "size": 6897,
+   "size": 6892,
    "files": [
     "addons/dev_state/README.md",
     "addons/dev_state/dev_log.gd",
@@ -111,7 +111,7 @@
    "name": "Dev Tools",
    "version": "1.0",
    "needs": [],
-   "size": 38078,
+   "size": 37845,
    "files": [
     "addons/dev_tools/README.md",
     "addons/dev_tools/audio/sound_levels.gd",
@@ -136,7 +136,7 @@
    "name": "Frame Budget",
    "version": "1.0",
    "needs": [],
-   "size": 21118,
+   "size": 21014,
    "files": [
     "addons/frame_budget/README.md",
     "addons/frame_budget/frame_budget.gd",
@@ -163,7 +163,7 @@
    "needs": [
     "dev_state"
    ],
-   "size": 17394,
+   "size": 17326,
    "files": [
     "addons/hand_tests/README.md",
     "addons/hand_tests/hand_test_hooks.gd",
@@ -182,7 +182,7 @@
    "needs": [
     "dev_state"
    ],
-   "size": 15077,
+   "size": 15036,
    "files": [
     "addons/input_replay/README.md",
     "addons/input_replay/input_replay.gd",
@@ -199,7 +199,7 @@
    "name": "Photo Mode",
    "version": "1.0",
    "needs": [],
-   "size": 22980,
+   "size": 22850,
    "files": [
     "addons/photo_mode/README.md",
     "addons/photo_mode/film_look.gdshader",
@@ -226,7 +226,7 @@
    "name": "Planet Place",
    "version": "1.0",
    "needs": [],
-   "size": 10176,
+   "size": 10174,
    "files": [
     "addons/planet_place/README.md",
     "addons/planet_place/place_dock.gd",
@@ -247,7 +247,7 @@
    "needs": [
     "dev_state"
    ],
-   "size": 12201,
+   "size": 12199,
    "files": [
     "addons/play_here/README.md",
     "addons/play_here/play_here.gd",
@@ -264,7 +264,7 @@
    "name": "Test Runner",
    "version": "1.0",
    "needs": [],
-   "size": 9758,
+   "size": 9745,
    "files": [
     "addons/test_runner/README.md",
     "addons/test_runner/plugin.cfg",
