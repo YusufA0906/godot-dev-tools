@@ -65,4 +65,4 @@ Swap in the name of the add-on you want to check. `check_input_replay` needs `--
 
 ## License
 
-MIT.
+MIT. See [LICENSE](LICENSE).
